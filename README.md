@@ -2,6 +2,12 @@
 
 Production-grade Fintech Core, Payments Engine, and Double-Entry Ledger Platform built with **.NET 10 Clean Architecture**, **React 18**, **TypeScript**, **Tailwind CSS v4**, **PostgreSQL (RLS)**, **Redis**, **Stripe**, and **Paymob Accept (Egypt)**.
 
+## Live Demo
+
+- **Dashboard:** http://paypulse.runasp.net/
+- **API Reference (Scalar OpenAPI):** http://paypulse.runasp.net/scalar/v1
+- **Health Check:** http://paypulse.runasp.net/api/health
+
 ## Key Features
 
 ### Fintech Core & Architecture
