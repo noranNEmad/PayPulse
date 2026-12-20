@@ -1,0 +1,30 @@
+# Version control & IDE
+.git
+.gitignore
+.vs
+.vscode
+.idea
+*.user
+*.suo
+
+# Build artifacts & local caches
+**/bin/
+**/obj/
+.dotnet_cli/
+.nuget_packages/
+nuget.config
+
+# Frontend (built separately in client/Dockerfile)
+client/
+**/node_modules/
+**/dist/
+
+# Logs & local secrets
+*.log
+.env
+.env.*
+**/appsettings.Development.json
+Dockerfile*
+docker-compose*
+.dockerignore
+README.md

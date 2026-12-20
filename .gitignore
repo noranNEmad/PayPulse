@@ -1,0 +1,19 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+.dotnet_cli/
+.nuget_packages/
+nuget.config
+
+# Node / React
+client/node_modules/
+client/dist/
+client/.vite/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+appsettings.Development.json

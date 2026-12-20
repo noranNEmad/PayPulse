@@ -1,0 +1,41 @@
+name: Claude Code Security Review (Optional — Paid API Key)
+
+on:
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  security-review:
+    name: AI Security Audit (Anthropic)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check if CLAUDE_API_KEY secret is configured
+        id: check_key
+        env:
+          HAS_KEY: ${{ secrets.CLAUDE_API_KEY != '' }}
+        run: echo "enabled=$HAS_KEY" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout code
+        if: steps.check_key.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+
+      - name: Run Claude Code Security Review
+        if: steps.check_key.outputs.enabled == 'true'
+        uses: anthropics/claude-code-security-review@main
+        with:
+          claude-api-key: ${{ secrets.CLAUDE_API_KEY }}
+          comment-pr: true
+          exclude-directories: "client/dist,client/node_modules,.nuget_packages,.dotnet_cli"
+          custom-security-scan-instructions: ".github/security/paypulse-security-rules.md"
+
+      - name: Skip notice when no Anthropic key is set
+        if: steps.check_key.outputs.enabled != 'true'
+        run: echo "Skipped Claude AI Security Review (no CLAUDE_API_KEY secret configured). Free CodeQL + Trivy + Gitleaks pipeline remains active."

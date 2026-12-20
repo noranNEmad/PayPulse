@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PayPulse.API/PayPulse.API.csproj" />
+    <Project Path="src/PayPulse.Application/PayPulse.Application.csproj" />
+    <Project Path="src/PayPulse.Domain/PayPulse.Domain.csproj" />
+    <Project Path="src/PayPulse.Infrastructure/PayPulse.Infrastructure.csproj" />
+  </Folder>
+</Solution>

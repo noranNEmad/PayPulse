@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: paypulse-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: paypulse
+      POSTGRES_USER: paypulse_app
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-paypulse_dev_secret}"
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql/001_enable_rls.sql:/docker-entrypoint-initdb.d/001_enable_rls.sql:ro
+      - ./sql/002_performance_indexes.sql:/docker-entrypoint-initdb.d/002_performance_indexes.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paypulse_app -d paypulse"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: paypulse-redis
+    restart: unless-stopped
+    user: "999:999"
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: paypulse-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "5003:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Redis: "redis:6379"
+      Stripe__SecretKey: "${STRIPE_SECRET_KEY:-}"
+      Paymob__SecretKey: "${PAYMOB_SECRET_KEY:-}"
+      Paymob__PublicKey: "${PAYMOB_PUBLIC_KEY:-}"
+      Paymob__HmacSecret: "${PAYMOB_HMAC_SECRET:-}"
+      Paymob__CardIntegrationId: "${PAYMOB_CARD_INTEGRATION_ID:-}"
+      Paymob__WalletIntegrationId: "${PAYMOB_WALLET_INTEGRATION_ID:-}"
+      Paymob__NotificationUrl: "${PAYMOB_NOTIFICATION_URL:-}"
+      Paymob__RedirectionUrl: "${PAYMOB_REDIRECTION_URL:-http://localhost:5173/?paymob_return=true}"
+
+  web:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: paypulse-web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "5173:8080"
