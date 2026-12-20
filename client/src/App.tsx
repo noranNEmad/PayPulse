@@ -51,7 +51,18 @@ const fmtMoney = (val: number, cur = 'USD') =>
     maximumFractionDigits: 2,
   }).format(val);
 
-const genIdemKey = () => `idem_${crypto.randomUUID().replace(/-/g, '').slice(0, 14)}`;
+const genIdemKey = () => {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return `idem_${crypto.randomUUID().replace(/-/g, '').slice(0, 14)}`;
+  }
+  const bytes = new Uint8Array(7);
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  }
+  return `idem_${Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')}`;
+};
 
 const TAB_META: Record<Tab, { title: string; subtitle: string }> = {
   overview: {
