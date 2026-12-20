@@ -6,6 +6,8 @@ obj/
 .dotnet_cli/
 .nuget_packages/
 nuget.config
+publish_monsterasp/
+*.zip
 
 # Node / React
 client/node_modules/

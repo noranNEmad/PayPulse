@@ -25,11 +25,10 @@ public sealed class TenantContextMiddleware(RequestDelegate next)
     {
         var path = context.Request.Path.Value ?? string.Empty;
 
-        // Public health probe and HMAC-authenticated Paymob webhook bypass API-key auth
-        if (path.Equals("/api/health", StringComparison.OrdinalIgnoreCase) ||
-            path.Equals("/api/webhooks/paymob", StringComparison.OrdinalIgnoreCase) ||
-            path.StartsWith("/scalar", StringComparison.OrdinalIgnoreCase) ||
-            path.StartsWith("/openapi", StringComparison.OrdinalIgnoreCase))
+        // Only enforce API-key authentication on /api/* routes (allow SPA static files, health & HMAC webhook)
+        if (!path.StartsWith("/api", StringComparison.OrdinalIgnoreCase) ||
+            path.Equals("/api/health", StringComparison.OrdinalIgnoreCase) ||
+            path.Equals("/api/webhooks/paymob", StringComparison.OrdinalIgnoreCase))
         {
             tenantContext.SetPlatformAdmin();
             await next(context);

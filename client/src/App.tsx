@@ -502,7 +502,7 @@ export default function App() {
               </span>
             )}
             <a
-              href="http://localhost:5003/scalar/v1"
+              href="/scalar/v1"
               target="_blank"
               rel="noreferrer"
               className="text-[13px] font-medium text-[#525252] hover:text-[#171717] transition-colors duration-150"

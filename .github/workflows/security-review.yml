@@ -33,7 +33,7 @@ jobs:
         with:
           claude-api-key: ${{ secrets.CLAUDE_API_KEY }}
           comment-pr: true
-          exclude-directories: "client/dist,client/node_modules,.nuget_packages,.dotnet_cli"
+          exclude-directories: "client/dist,client/node_modules,src/PayPulse.API/wwwroot,.nuget_packages,.dotnet_cli"
           custom-security-scan-instructions: ".github/security/paypulse-security-rules.md"
 
       - name: Skip notice when no Anthropic key is set

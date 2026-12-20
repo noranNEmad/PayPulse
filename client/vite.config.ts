@@ -21,6 +21,14 @@ export default defineConfig({
         target: 'http://localhost:5003',
         changeOrigin: true,
       },
+      '/scalar': {
+        target: 'http://localhost:5003',
+        changeOrigin: true,
+      },
+      '/openapi': {
+        target: 'http://localhost:5003',
+        changeOrigin: true,
+      },
     },
   },
 })
