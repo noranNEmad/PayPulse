@@ -4,9 +4,9 @@ Production-grade Fintech Core, Payments Engine, and Double-Entry Ledger Platform
 
 ## Live Demo
 
-- **Dashboard:** http://paypulse.runasp.net/
-- **API Reference (Scalar OpenAPI):** http://paypulse.runasp.net/scalar/v1
-- **Health Check:** http://paypulse.runasp.net/api/health
+- **Dashboard:** https://paypulse.runasp.net/
+- **API Reference (Scalar OpenAPI):** https://paypulse.runasp.net/scalar/v1
+- **Health Check:** https://paypulse.runasp.net/api/health
 
 ## Key Features
 
